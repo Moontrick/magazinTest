@@ -7,6 +7,7 @@ pipeline {
 
     environment {
         PYTHONPATH = '.'
+        PYTHON = 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
     }
 
     stages {
@@ -20,8 +21,8 @@ pipeline {
         stage('Install dependencies') {
             steps {
                 bat '''
-                    python -m venv venv
-                    call venv\\Scripts\\activate
+                    %PYTHON% -m venv venv
+                    call venv\\Scripts\\activate.bat
                     pip install -r requirements.txt
                     playwright install chromium
                 '''
@@ -31,7 +32,7 @@ pipeline {
         stage('Run tests') {
             steps {
                 bat '''
-                    call venv\\Scripts\\activate
+                    call venv\\Scripts\\activate.bat
                     pytest -c pytest-ci.ini --alluredir=allure-results
                 '''
             }
