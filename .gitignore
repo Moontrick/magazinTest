@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Тесты и отчёты
+.pytest_cache/
+allure-results/
+allure-report/
+
+# Логи и скриншоты прогонов (структура папок в репозитории сохраняется через .gitkeep)
+logs/*.log
+logs/screenshots/*.png
+
+# Playwright
+playwright/.cache/
